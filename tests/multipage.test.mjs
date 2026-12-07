@@ -1,7 +1,7 @@
 
 
-test('Korean instructor sample note is removed and location/social links are available',()=>{
- assert.match(i18n, /\"teamSample\":\{\"en\":\"Sample introduction · Profiles and photos will be updated\.\",\"ko\":\"\"/);
+test('Instructor sample note is removed in all languages and location/social links are available',()=>{
+ assert.match(i18n, /\"teamSample\":\{\"en\":\"\",\"ko\":\"\"/);
  assert.ok(template.includes('href=\"https://maps.app.goo.gl/Sx4VHN1ExKstZESc7\"'));
  assert.ok(template.includes('href=\"https://www.instagram.com/hello.sea.lombok/\"'));
  assert.ok(template.includes('data-i18n=\"footerMaps\"'));
