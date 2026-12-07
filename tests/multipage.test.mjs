@@ -1,4 +1,14 @@
-import test from 'node:test';
+
+
+test('Korean instructor sample note is removed and location/social links are available',()=>{
+ assert.match(i18n, /\"teamSample\":\{\"en\":\"Sample introduction · Profiles and photos will be updated\.\",\"ko\":\"\"/);
+ assert.ok(template.includes('href=\"https://maps.app.goo.gl/Sx4VHN1ExKstZESc7\"'));
+ assert.ok(template.includes('href=\"https://www.instagram.com/hello.sea.lombok/\"'));
+ assert.ok(template.includes('data-i18n=\"footerMaps\"'));
+ assert.ok(template.includes('data-i18n=\"footerInstagram\"'));
+ assert.match(i18n, /\"footerMaps\":\{\"en\":\"Find us on Google Maps ↗\",\"ko\":\"Google 지도에서 위치 보기 ↗\",\"ja\":\"Google マップで場所を見る ↗\"\}/);
+ assert.match(i18n, /\"footerInstagram\":\{\"en\":\"Follow us on Instagram ↗\",\"ko\":\"Instagram에서 HELLO SEA 보기 ↗\",\"ja\":\"InstagramでHELLO SEAを見る ↗\"\}/);
+});import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {customerPages,renderCustomerPage,pageForPath} from '../scripts/pages.mjs';
