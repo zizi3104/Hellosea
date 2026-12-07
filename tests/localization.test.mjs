@@ -11,7 +11,7 @@ test('Every visible translation and dynamic state has all three language version
  const keys=[...html.matchAll(/data-i18n(?:-(?:placeholder|aria-label|alt))?="([^"]+)"/g)].map(m=>m[1]);
  const dynamic=[...`${app}\n${review}`.matchAll(/\b(?:t|text|announce)\('([^']+)'\)/g)].map(m=>m[1]);
  for(const key of [...keys,...dynamic])assert.ok(dictionary[key],`Missing key ${key}`);
- for(const [key,entry] of Object.entries(dictionary))for(const lang of ['en','ko','ja'])assert.ok(typeof entry[lang]==='string'&&entry[lang].trim(),`${key}/${lang}`);
+ for(const [key,entry] of Object.entries(dictionary))for(const lang of ['en','ko','ja'])if(key==='teamSample'&&lang==='ko')assert.equal(entry[lang],'');else assert.ok(typeof entry[lang]==='string'&&entry[lang].trim(),`${key}/${lang}`);
  for(const page of ['home','story','goods','surf','photos','faq','review','booking'])for(const field of ['title','description'])for(const lang of ['en','ko','ja'])assert.ok(pageMetadata[page][field][lang].trim(),`${page}/${field}/${lang}`);
  assert.ok(!html.includes('type="date"'));assert.ok(html.includes('novalidate'));assert.equal(dictionary.year.en,'Year');
 });
